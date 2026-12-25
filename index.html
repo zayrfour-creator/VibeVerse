@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100b20">
+<title>VibeVerse</title>
+<style>
+:root{--bg:#0b0813;--panel:#171126;--panel2:#211735;--purple:#9b6cff;--pink:#df8cff;--text:#f7f2ff;--muted:#b9adc9;--line:#34264c;--good:#9be7c4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#38205e 0%,#130d20 42%,var(--bg) 78%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:720px;margin:auto;padding:22px 16px 100px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{font-weight:850;font-size:23px;letter-spacing:-.7px}.brand span{color:var(--pink)}.avatar{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#9b6cff,#e28aff);display:grid;place-items:center;font-weight:900;color:#170d29}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#c7a9ff;font-weight:800}.hero{padding:26px 22px;border:1px solid #62438b;border-radius:25px;background:linear-gradient(140deg,rgba(119,68,180,.35),rgba(36,22,57,.92));box-shadow:0 18px 50px #0005}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.04;margin:12px 0}.hero p{color:#d5c9e4;line-height:1.55;margin:12px 0 20px}.primary{border:0;background:linear-gradient(100deg,#9b6cff,#d27bff);color:#160d24;padding:13px 18px;border-radius:14px;font-weight:850;box-shadow:0 8px 22px #9b6cff33}
+.section{margin-top:27px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.section h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:linear-gradient(145deg,#211735,#151020);border:1px solid var(--line);border-radius:19px;padding:16px;min-height:132px}.game-icon{font-size:27px;margin-bottom:9px}.card h3{font-size:15px;margin:0 0 5px}.card p{font-size:12px;color:var(--muted);margin:0;line-height:1.4}
+.panel{background:#171126;border:1px solid var(--line);border-radius:18px;padding:16px}.row{display:flex;gap:10px;align-items:center}.field{width:100%;background:#0e0a17;border:1px solid #49365f;color:white;border-radius:12px;padding:12px;outline:none}.field:focus{border-color:var(--purple)}textarea.field{resize:vertical;min-height:86px}.action{background:#2a1c40;border:1px solid #65458c;color:#eee2ff;padding:10px 13px;border-radius:12px;font-weight:700}.post{padding:14px 0;border-bottom:1px solid var(--line)}.post:last-child{border:0;padding-bottom:0}.post strong{font-size:14px}.post p{color:#ddd2e9;line-height:1.5;margin:7px 0 0;white-space:pre-wrap}.pill{display:inline-block;font-size:11px;color:#d9c1ff;background:#35224e;border-radius:30px;padding:5px 9px;margin-top:9px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#100b20ed;backdrop-filter:blur(14px);border-top:1px solid #38294e;display:flex;justify-content:center;gap:4px;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:5}.nav button{flex:1;max-width:130px;background:transparent;border:0;color:#a99bbd;padding:9px 3px;border-radius:12px;font-size:11px;font-weight:750}.nav button.active{background:#302047;color:#e5caff}.nav .ico{display:block;font-size:19px;margin-bottom:3px}
+.view{display:none}.view.active{display:block}.notice{font-size:12px;color:#b9adc9;line-height:1.5;margin-top:12px}.empty{color:var(--muted);font-size:13px;padding:12px 0}.hidden{display:none!important}
+@media(max-width:390px){.app{padding-left:13px;padding-right:13px}.cards{gap:9px}.card{padding:13px}.nav button{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div class="brand">Vibe<span>Verse</span></div><div class="avatar" id="avatar">V</div></header>
+
+  <main>
+    <section class="view active" id="home">
+      <div class="hero">
+        <div class="eyebrow">YOUR WORLD. YOUR VIBE.</div>
+        <h1>Find your people.<br>Make a moment.</h1>
+        <p>Play together, share updates and keep every session friendly and safe.</p>
+        <button class="primary" id="welcomeBtn">Create your demo profile</button>
+        <div class="notice">Demo mode · Your entries stay on this device. No live location is collected.</div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h2>Jump back in</h2><span class="muted">VibeVerse</span></div>
+        <div class="cards">
+          <div class="card"><div class="game-icon">🎯</div><h3>Group games</h3><p>Set up a friendly game session with people you know.</p></div>
+          <div class="card"><div class="game-icon">💬</div><h3>Community</h3><p>Share updates and see what your group is doing.</p></div>
+        </div>
+      </div>
+      <div class="section"><div class="section-head"><h2>Quick note</h2></div><div class="panel"><p class="muted" style="margin:0;line-height:1.6">For real-world games, use an agreed permitted play area, clear boundaries, adult supervision and everyone's consent. This demo does not track anyone's location.</p></div></div>
+    </section>
+
+    <section class="view" id="games">
+      <div class="section-head"><div><div class="eyebrow">PLAY TOGETHER</div><h1 style="font-size:34px;margin:6px 0">Games</h1></div><span class="pill">Demo</span></div>
+      <div class="card"><div class="game-icon">🕵️</div><h3>Manhunt-style group session</h3><p>Organise a supervised, consent-based game in a permitted play area. No live tracking.</p><div style="height:13px"></div><button class="primary" id="createSession">Create session</button></div>
+      <div class="section"><h2>Your sessions</h2><div class="panel" id="sessions"><div class="empty">No sessions yet. Create one to get started.</div></div></div>
+      <p class="notice">Keep play within agreed boundaries. Never use roads, private property, or places where running/chasing could put anyone at risk.</p>
+    </section>
+
+    <section class="view" id="friends">
+      <div class="eyebrow">YOUR CIRCLE</div><h1 style="font-size:34px">Friends</h1>
+      <div class="panel"><p style="margin-top:0">Your friend space</p><p class="muted">This starter is an offline demo. Online friend requests and chat will need a secure account system and moderation.</p></div>
+    </section>
+
+    <section class="view" id="feed">
+      <div class="eyebrow">WHAT'S HAPPENING</div><h1 style="font-size:34px">Community feed</h1>
+      <div class="panel"><textarea class="field" id="postText" placeholder="Share a friendly update..."></textarea><div style="height:10px"></div><button class="primary" id="publish">Post update</button></div>
+      <div class="section"><div class="section-head"><h2>Recent updates</h2></div><div class="panel" id="posts"><div class="empty">No posts yet. Share the first update!</div></div></div>
+    </section>
+
+    <section class="view" id="profile">
+      <div class="eyebrow">YOUR SPACE</div><h1 style="font-size:34px">Profile</h1>
+      <div class="panel"><div class="row"><div class="avatar" id="profileAvatar">V</div><div><strong id="profileName">Guest</strong><div class="muted">Local demo profile</div></div></div><div style="height:15px"></div><button class="action" id="editName">Change display name</button><p class="notice">This is not Google sign-in. Real Google authentication and online syncing need a secure backend setup.</p></div>
+    </section>
+  </main>
+</div>
+
+<nav class="nav">
+  <button class="active" data-view="home"><span class="ico">⌂</span>Home</button>
+  <button data-view="games"><span class="ico">✦</span>Games</button>
+  <button data-view="friends"><span class="ico">♧</span>Friends</button>
+  <button data-view="feed"><span class="ico">▤</span>Feed</button>
+  <button data-view="profile"><span class="ico">◉</span>Profile</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+let name=localStorage.getItem('vv_name')||'Guest';
+let sessions=JSON.parse(localStorage.getItem('vv_sessions')||'[]');
+let posts=JSON.parse(localStorage.getItem('vv_posts')||'[]');
+function setName(n){name=(n||'').trim()||'Guest';localStorage.setItem('vv_name',name);$('profileName').textContent=name;$('avatar').textContent=name[0].toUpperCase();$('profileAvatar').textContent=name[0].toUpperCase()}
+function go(view){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===view));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+$('welcomeBtn').addEventListener('click',()=>{const n=prompt('Choose a display name:');if(n!==null)setName(n);go('games')});
+$('editName').addEventListener('click',()=>{const n=prompt('New display name:',name);if(n!==null)setName(n)});
+$('createSession').addEventListener('click',()=>{const title=prompt('Give your session a name:','Weekend group game');if(!title||!title.trim())return;const code=Math.random().toString(36).slice(2,7).toUpperCase();sessions.unshift({title:title.trim(),code});localStorage.setItem('vv_sessions',JSON.stringify(sessions));renderSessions();alert('Demo invite code: '+code+'\nThis code is stored only on this phone and will not invite people on other devices.')});
+function renderSessions(){$('sessions').innerHTML=sessions.length?sessions.map(s=>`<div class="post"><strong>${escapeHTML(s.title)}</strong><div class="muted">Demo invite code: ${s.code}</div></div>`).join(''):'<div class="empty">No sessions yet. Create one to get started.</div>'}
+$('publish').addEventListener('click',()=>{const t=$('postText').value.trim();if(!t)return;posts.unshift({name,text:t});localStorage.setItem('vv_posts',JSON.stringify(posts));$('postText').value='';renderPosts()});
+function renderPosts(){$('posts').innerHTML=posts.length?posts.map(p=>`<div class="post"><strong>${escapeHTML(p.name)}</strong><p>${escapeHTML(p.text)}</p></div>`).join(''):'<div class="empty">No posts yet. Share the first update!</div>'}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+setName(name);renderSessions();renderPosts();
+</script>
+<!-- Firebase Google sign-in: add your Firebase web-app config below, then host this page on HTTPS. -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "PASTE_FIREBASE_API_KEY",
+  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID",
+  appId: "PASTE_FIREBASE_APP_ID"
+};
+const configured = !Object.values(firebaseConfig).some(v => v.startsWith("PASTE_"));
+const loginButton = document.createElement("button");
+loginButton.className = "action";
+loginButton.textContent = "Continue with Google";
+loginButton.style.marginTop = "12px";
+const authStatus = document.createElement("p");
+authStatus.className = "notice";
+authStatus.textContent = configured
+  ? "Google sign-in is ready to connect."
+  : "Google sign-in setup is not finished yet. Add your Firebase web config and enable Google provider.";
+const profilePanel = document.querySelector("#profile .panel");
+profilePanel.append(loginButton, authStatus);
+
+if (!configured) {
+  loginButton.addEventListener("click", () => {
+    alert("Firebase setup is still needed. Follow README.md to add your Firebase web-app config and enable Google sign-in.");
+  });
+} else {
+  try {
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    loginButton.addEventListener("click", async () => {
+      try { await signInWithPopup(auth, provider); }
+      catch (e) { authStatus.textContent = "Sign-in issue: " + e.message; }
+    });
+    const logout = document.createElement("button");
+    logout.className = "action";
+    logout.textContent = "Sign out";
+    logout.style.marginLeft = "8px";
+    logout.addEventListener("click", async () => {
+      try { await signOut(auth); } catch(e) { authStatus.textContent = e.message; }
+    });
+    profilePanel.append(logout);
+    onAuthStateChanged(auth, user => {
+      if (user) {
+        setName(user.displayName || user.email || "VibeVerse user");
+        authStatus.textContent = "Signed in with Google. " + (user.email || "");
+        loginButton.classList.add("hidden");
+      } else {
+        authStatus.textContent = "Not signed in with Google.";
+        loginButton.classList.remove("hidden");
+      }
+    });
+  } catch (e) {
+    authStatus.textContent = "Firebase configuration error: " + e.message;
+  }
+}
+</script>
+</body></html>
