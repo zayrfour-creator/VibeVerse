@@ -8,7 +8,7 @@ After the first GitHub Actions deployment completes, the app will be available o
 
 <https://zayrfour-creator.github.io/VibeVerse/>
 
-The `Deploy to GitHub Pages` workflow publishes the repository root whenever changes are pushed to `main`. In **Settings → Pages**, select **GitHub Actions** as the build and deployment source if it is not already selected.
+For the first deployment, open **Settings → Pages** and choose **GitHub Actions** under **Build and deployment → Source**. Then open **Actions → Deploy to GitHub Pages** and run the workflow. Later pushes to `main` deploy automatically.
 
 ## Configure Google sign-in (optional)
 
